@@ -31,4 +31,4 @@ The [workflow](.github/workflows/pages.yml) reads the site's base path from Page
 
 ## Scope and attribution
 
-The guide follows the public chiro main branch. Check release-sensitive instructions against the intended image before publishing. The text was last checked against [chiro at d5eb15d](https://github.com/verbindolai/chiro/tree/64f7aa4). The screenshots, wordmarks and favicon come from that project's `docs/images` and `web/public`. This project uses the same [AGPL-3.0-only license](LICENSE).
+The guide follows the public chiro main branch. Check release-sensitive instructions against the intended image before publishing. The text was last checked against [chiro at d5eb15d](https://github.com/verbindolai/chiro/tree/d5eb15d). The screenshots, wordmarks and favicon come from that project's `docs/images` and `web/public`. This project uses the same [AGPL-3.0-only license](LICENSE).
