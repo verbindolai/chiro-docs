@@ -14,7 +14,7 @@ For a folder mirror, chiro creates a second folder on the server that has the sa
 
 This is useful if you want to open your documents in other programs, for example in Obsidian on your laptop, and still have them stay in sync with chiro.
 
-To create one, open **Mirrors**, choose **Add a mirror** and select the areas and the tier limit. The page then shows you the folder to sync. The [mirror setup guide](https://github.com/verbindolai/chiro/blob/main/docs/operations.md#mirrors) contains the settings for Syncthing and rclone.
+To create one, open **Mirrors**, choose **Add a folder mirror** and select the areas and the tier limit. The page then shows you the folder to sync. The [mirror setup guide](https://github.com/verbindolai/chiro/blob/main/docs/operations.md#mirrors) contains the settings for Syncthing and rclone.
 
 **The files in a folder mirror are the originals and they are not encrypted.** A document in the Redacted tier still contains your bank details, and a document in the Ask tier can be opened without your approval. Anyone who can read the folder can read the documents, and so can an agent on that device.
 
@@ -38,17 +38,33 @@ Every folder mirror has an `Inbox` folder. If you put a file there, it shows up 
 
 ### Device mirrors
 
-::: info Not available yet
-Device mirrors belong to offline access, which is still in development and not part of chiro's main branch. Details may change.
+::: info Preview
+Offline access is a preview. To use it, set `CHIRO_OFFLINE_PREVIEW=on` in chiro's `.env` file and run `docker compose up -d`.
 :::
 
-A device mirror is created when you set up offline access in the chiro web app on a phone or computer. It lets you read the documents you selected without a connection to your server. You choose the areas and the highest tier, just like for a folder mirror, and Sealed documents stay on the server here as well. A device mirror is read-only.
+A device mirror lets you read documents on a phone or computer without a connection to your server, for example when you travel. The documents are stored in the browser or in the installed chiro app, and they are read-only.
 
-The documents are stored encrypted in the browser and you unlock them with your passkey. This protects them when somebody gets hold of the stored files. It doesn't protect them from an agent that controls the unlocked browser, because the agent sees the same documents as you do. An agent with control over the operating system could in theory also read decrypted documents from memory.
+To create one, open **Offline access** in chiro on the device itself and choose **Set up this device**. You select the areas and the highest tier, just like for a folder mirror, and Sealed documents stay on the server here as well. If you turn off **Store the files too**, the device only gets the titles and details of the documents. Keep chiro open until the page says **Ready offline**.
+
+When chiro can't reach your server, it offers to open the offline documents instead. You unlock them with your passkey. The device only syncs while chiro is open and unlocked on it, so a device you haven't used for a while shows older versions until the next sync.
+
+#### Passkeys that work offline
+
+The passkey has to support a feature called PRF, and not every provider does. You can find out with **Test this device first** on the same page. It stores a sample ticket that you can open in airplane mode. If your passkey doesn't work, add one from another provider under **Passkeys**.
+
+#### Sharing files from other apps
+
+On a device with offline access you can't share files from other apps to chiro. Shared files would wait in the browser without encryption. Use **Add files** in the inbox instead.
+
+#### How the documents are protected
+
+The documents are stored encrypted, and only your passkey unlocks them. They are the originals, so a Redacted document still contains all its data. The encryption protects them when somebody gets hold of the stored files. It doesn't protect them from an agent that controls the unlocked browser, because the agent sees the same documents as you do. An agent with control over the operating system could in theory also read decrypted documents from memory.
 
 ### Removing a mirror
 
-When you no longer need a mirror, retire it under **Mirrors**. chiro then stops updating it. Copies that are already on another device stay there, so delete them on the device as well.
+When you no longer need a mirror, retire it under **Mirrors**. chiro then stops updating it. The copies of a folder mirror stay on your other devices, so delete them there as well. A device with offline access deletes its documents by itself the next time it reaches your server.
+
+If you lose a device with offline access, retire it and remove its passkey under **Passkeys**. As long as the device stays offline, its documents remain on it, protected by the passkey.
 
 ## Backups
 
