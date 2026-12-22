@@ -2,7 +2,7 @@
 
 Settings that concern the server are in the `.env` file next to `compose.yaml`. After you change one, run `docker compose up -d` in the same folder. Restarting the container is not enough, because it then keeps the old settings.
 
-You find all other settings in the web app.
+You find all other settings in the web app. You can also enter keys and passwords there, for example for backups or an AI provider. If the same value is set in `.env` too, chiro uses the one from `.env`.
 
 ## Common settings
 
@@ -39,6 +39,20 @@ COMPOSE_PROFILES=pii,ollama
 Compose allows the `pii` service up to 3.5 GB of memory and `ollama` up to 2 GB, in addition to the memory for chiro. Both download their models the first time they start, which can take a few minutes. Don't make these services available outside your server.
 
 `ntfy` needs a few more settings, which are explained in the [guide for notifications](https://github.com/verbindolai/chiro/blob/main/docs/operations.md#approvals-and-pushes).
+
+## Background work
+
+The **Overview** shows which of these are running. chiro works without them, but then something is missing:
+
+| Name | What is missing without it |
+| --- | --- |
+| OCR | You can't search the text of new scans |
+| Semantic search | The search only finds the exact words, not [documents with the same meaning](../search.md#search-by-meaning) |
+| Personal-data detection | Cloud clients only see Open documents |
+| Injection classifier | New files are only checked for hidden instructions with simple patterns. It is part of the `pii` service |
+| Known secrets | Your own names and numbers are not always [replaced](../security/tiers.md#set-up-redaction) |
+| Pushes | Your phone doesn't tell you about new approval requests |
+| Backups | Your documents are only on this server |
 
 ## Commands
 

@@ -16,7 +16,7 @@ Encryption is not part of release 1.5.0. If your version supports it, there is a
 
 ## Turn on encryption
 
-1. Sign in with a passkey and open **Policies**. Every tier there has an **Allow encryption** box, and only the last tier has it ticked. If you want to encrypt other tiers too, tick them and save.
+1. Sign in with a passkey and open **Policies**. Every tier there has an **Encrypt** box, and only the last tier has it ticked. If you want to encrypt other tiers too, tick them and save.
 2. Choose **Turn on encryption…** below the tiers. chiro checks whether your passkey can unlock documents. Not every passkey can. If yours can't, you can still use the recovery key.
 3. Save the recovery key. It is shown only once, as 24 words and as a file. Both are the same key. Keep it outside the server, for example on paper or in a password manager.
 4. Enter the words that chiro asks for and confirm with your passkey.
@@ -26,9 +26,17 @@ From then on, a document is encrypted when you file it into one of these tiers. 
 
 Older copies are not changed. Earlier backups, exports and chats may still contain the text of a document that you encrypt now.
 
-If you allow or stop encryption for a tier later, chiro creates a plan that encrypts or decrypts its documents. Nothing changes for these documents until you apply it.
+If you tick or untick **Encrypt** for a tier later, chiro creates a plan that encrypts or decrypts its documents. Nothing changes for these documents until you apply it.
 
 The **Encryption** page also shows which passkeys can unlock, and you can turn encryption off there. You have to decrypt all documents first.
+
+To let another passkey unlock, choose **Let this passkey unlock…** there. chiro first asks for a passkey that already can or for the recovery key, and then for the new passkey. With **Test recovery key…** you can check whether the copy you saved is the right one.
+
+## Read an encrypted document
+
+Open the document and choose **Unlock to view**. It is only decrypted in your browser. If you leave **Keep unlocked in this tab** ticked, chiro doesn't ask again until 5 minutes after you last used it, and every page shows **Unlocked in this tab** with a **Lock** button.
+
+If you move a document to a tier without encryption, chiro decrypts it as part of the plan. This needs your passkey or the recovery key too.
 
 ## Open a document without chiro
 

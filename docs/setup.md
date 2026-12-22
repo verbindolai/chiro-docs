@@ -6,7 +6,21 @@ After you have created your passkey, chiro asks how your archive should start. Y
 - **Only the System area**, if you want to create your own folders.
 - **An import** of documents that you already have.
 
-It is a good idea to add a second passkey on another device under **Passkeys**, so that you can still sign in if you lose the first one.
+It is a good idea to add a second passkey on another device, so that you can still sign in if you lose the first one.
+
+## Passkeys
+
+You manage your passkeys under **Passkeys**. To add one, you confirm it with a passkey you already have.
+
+Many passkeys are synced between your devices, for example with iCloud Keychain or Google Password Manager. On such a device you can sign in right away. For any other device, create a link under **Passkeys** and open it there.
+
+You stay signed in for up to 14 days, or for 3 days if you don't use chiro. The page also lists the browsers that are signed in, and you can sign out each of them. If you remove a passkey, the browsers that used it are signed out too.
+
+If you lost all your passkeys, create a link for a new one on the server:
+
+```bash
+docker compose exec chiro chiro passkeys enroll /vault --name Laptop
+```
 
 ## Import an existing folder
 
@@ -23,11 +37,15 @@ services:
 
 Then run `docker compose up -d` and choose `/import` in the setup.
 
-In both cases chiro copies the documents and doesn't change your old folder. Please don't put the documents into the `vault` folder yourself. chiro doesn't start a vault in a folder that already contains other files.
+You can also import from the command line of a laptop. The [server guide](https://github.com/verbindolai/chiro/blob/main/docs/operations.md#importing-a-folder-from-a-laptop) explains how. You allow the laptop with a code, and it can then import for 12 hours.
+
+If an upload stops halfway, choose the same folder again and chiro continues where it stopped.
+
+In all cases chiro copies the documents and doesn't change your old folder. Please don't put the documents into the `vault` folder yourself. chiro doesn't start a vault in a folder that already contains other files.
 
 ## Check the result
 
-chiro shows you where it would file each document and which ones still need OCR. The import then waits as one or more [plans](./filing.md#plans) that you review and apply.
+chiro shows you where it would file each document and which ones still need OCR. You can also choose a stricter tier for a folder there, for example for health papers. The import then waits as one or more [plans](./filing.md#plans) that you review and apply.
 
 Afterwards, search for a few documents by a word that appears in them and compare them with the originals. Keep your old folder at least until you have set up a backup and [tested it](./backups.md#test-a-restore).
 

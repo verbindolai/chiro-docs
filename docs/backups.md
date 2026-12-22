@@ -29,8 +29,11 @@ If you turn on write-back for a mirror, chiro turns your changes into [plans](./
 - changes to Markdown documents and to the metadata and notes in a notes file
 - documents that you move or rename
 - documents that you delete, which chiro proposes to move to the trash
+- conflict copies, which a sync program creates when two devices changed the same file
 
 Changes inside a PDF or an image don't come back as a plan.
+
+Your sync program has to send changes back to the server for this. In Syncthing, for example, both sides have to be set to **Send & Receive**.
 
 #### Adding documents from a mirror
 
@@ -84,14 +87,14 @@ You can use several targets at once: another disk, a REST server, S3-compatible 
 
 ### Set up a backup
 
-1. Open **Backups** and set a password under **For every target**. Do this before you add the first target. Without a password, anyone who can read the backup can read your documents.
+1. Open **Backups** and set a password under **For every target**. Do this before you add the first target. Without a password, anyone who can read the backup can read your documents. A password you set later only applies to targets you add after that.
 2. Save the password somewhere outside the server. You can't restore a backup without it, and chiro won't show it to you again.
 3. Add a target. Use at least one that is not on the same disk as the vault. A disk has to be [mounted into the container](https://github.com/verbindolai/chiro/blob/main/docs/install.md#6-backups) first.
 4. Wait for the first snapshot and check that the page doesn't show an error.
 
 ### What a backup contains
 
-A backup contains the whole vault, including the System area and the trash. The `.chiro` folder is left out because chiro can rebuild its index. You can exclude other folders with `backup: exclude` in the folder's note.
+A backup contains the whole vault, including the System area and the trash. The `.chiro` folder is left out because chiro can rebuild its index. You can exclude other folders with `backup: exclude` in the folder's note, or list patterns in `00-09 System/01 Chiro/backup.ignore`.
 
 Encrypted documents stay encrypted in the backup. After a restore you still need your recovery key or a passkey that can unlock them.
 
@@ -101,7 +104,13 @@ Encrypted documents stay encrypted in the backup. After a restore you still need
 
 chiro tests your backups by itself. After the first snapshot and then every 30 days, it restores the latest snapshot into a temporary folder and compares every document with the hash in its notes file. You can also start this yourself with **Test a restore** in the menu of a target. The server needs enough free space for a second copy of the vault.
 
+In addition, restic checks the stored data for damage every 7 days. You can change both intervals on the **Backups** page.
+
 If you need to restore a backup for real, [restore it into an empty folder](https://github.com/verbindolai/chiro/blob/main/docs/operations.md#restoring) and look through it before you replace your vault.
+
+### Turn off or remove a target
+
+When you turn off or remove a target, chiro stops sending backups there. The backups that are already stored there stay. If you add the same target again later, chiro continues with them.
 
 ## Mirrors compared to backups
 

@@ -23,6 +23,25 @@ You can set a tier in several places: for a folder, for a single document, or wi
 
 If more than one of these applies, the strictest one wins. A payslip therefore stays in Ask even if you move it to an Open folder. If nothing is set, the document gets the default tier, which is Redacted in a new vault.
 
+### Rules
+
+A rule applies to documents with certain tags, types, correspondents or paths. You can enter several values in a field, separated by commas, and one of them has to match. `*` stands for any text, so `tax/*` matches every tag that starts with `tax/`. If you fill in several fields, all of them have to match.
+
+A rule can set the lowest tier for these documents, and it can protect them from deletion for some years, counted from the document's date.
+
+## Other settings
+
+These are also under **Policies**:
+
+| Setting | What it does |
+| --- | --- |
+| May ask for single values | A client can ask you to show it one replaced value, for example an IBAN. |
+| Default tier | The tier of documents in folders that have no tier of their own. |
+| Days in the trash | After this time, chiro deletes a document for good. A folder can have its own setting. |
+| Documents that wait for your approval | Whether a client's search finds them by their text, and which details it sees before you approve. Even without the text, a match can tell a client a little about the content. |
+| Limits per client and hour | If a client reads more than this, you have to approve the next documents, even Open ones. For requests for single values, 0 turns them off. |
+| Search model | **Always loaded** makes the first search faster, but takes about 1 GB of memory all the time. |
+
 ## Set up redaction
 
 Redaction replaces personal details with placeholders such as `<IBAN_1>` before the text goes to a cloud client. It needs a separate service that recognizes these details. Without it, cloud clients can only see Open documents, whatever their limit is.

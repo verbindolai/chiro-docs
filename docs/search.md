@@ -26,13 +26,21 @@ You can now ask your question under **Chat**. If it is about a certain document 
 
 A chat has the same restrictions as any other client. If it needs your approval for a document, you can answer directly in the conversation. Below each answer you see which documents the model received, which makes it easier to check the answer.
 
+A chat can also suggest changes to your archive. They wait as [plans](./filing.md#plans) until you apply them. You can turn this off under **Clients**.
+
+### Limit the costs
+
+Under **AI providers** you can set a monthly budget in million tokens. It counts what is sent and what comes back, for all chats and the filing suggestions together. When it is used up, chiro doesn't start new requests to this provider until the next month.
+
+If you enter the provider's prices as well, chiro shows an estimate of the costs. The actual bill can be different.
+
 ## What is sent to a provider
 
 If you use a model from an AI provider, some data leaves your server.
 
 **In the chat**, the provider receives your question, the previous messages of the conversation and everything the model requested from chiro. chiro redacts the documents, but not what you type. If you write your IBAN into a question, the provider receives it.
 
-**For filing suggestions**, if you turned on the AI model for them, the provider receives folder names, examples of how you filed other documents and a redacted excerpt of the new document. You find this setting under **Clients** as well.
+**For filing suggestions**, if you turned on the AI model for them, the provider receives your folder names except those in Sealed, examples of how you filed other documents, and the file name and a short excerpt of the new document. Personal details are redacted first. You find this setting under **Clients** as well.
 
 ## What is stored on your server
 

@@ -32,7 +32,16 @@ Every PDF and image has a Markdown file next to it, which chiro calls its notes 
 
 Markdown documents don't need a separate notes file. They contain their metadata themselves.
 
-Folders can have a note too. Its settings apply to everything inside the folder. You can use it, for example, to set the [tier](./security/tiers.md) for a whole area.
+## Folder settings
+
+Folders can have a note too. It contains settings that apply to everything inside the folder. You change them in **Vault**, in the settings of the folder:
+
+- **Tier** sets the [tier](./security/tiers.md) for all documents in the folder. A folder inside another one can only have a stricter tier.
+- **On hold** protects the documents. A client can't move them to the trash, and chiro doesn't delete them for good.
+- **Days in the trash** is how long deleted documents are kept.
+- **No OCR** leaves scans as they are. You can't search their text then. This is useful for long scans that you don't need to search.
+- **Search titles and tags only** leaves the text of the documents out of the search. You still find them by title, sender, type, folder and tags. This is useful for books.
+- **Quick injection check only** makes the check for [prompt injection](./security/injection.md) faster, but it finds less. Use it only for documents you trust, such as books you bought.
 
 ## What chiro stores where
 

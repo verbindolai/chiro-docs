@@ -13,7 +13,11 @@ Such text is often hidden, for example in white letters on a white background. Y
 
 ## If a document was flagged
 
-Deny the request if you didn't expect it. Then open the document and compare the original with the tab **What a client sees**. Normal letters are sometimes flagged by mistake. If the document is fine, mark it as **not an attack** and the flag is removed.
+Deny the request if you didn't expect it. Then open the document and compare the original with the tab **What a client sees**. Normal letters are sometimes flagged by mistake. If the document is fine, mark it as **not an attack** and the flag is removed. chiro doesn't flag it for the same reason again unless the file changes. You can undo this under **Plans**.
+
+The flag for JavaScript can't be removed, because chiro can't tell whether a script is safe.
+
+Sometimes chiro only suggests to flag a document. You then find a plan under **Plans**. If you apply it, agents need your approval to read the document. If it is a false alarm, choose **Not an attack** there.
 
 ## What remains
 

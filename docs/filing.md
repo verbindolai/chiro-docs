@@ -25,7 +25,9 @@ A plan is a list of changes that chiro is about to make, for example renaming a 
 
 ![Two proposed changes in the Plans page of the sample archive](/images/plans.png)
 
-Plans can come from chiro, from you, from an agent or from a [mirror with write-back](./backups.md#write-back). You find all of them under **Plans**. Only you can apply them.
+Plans can come from chiro, from you, from an agent or from a [mirror with write-back](./backups.md#write-back). You find all of them under **Plans**. Only you can apply them. A plan expires after 24 hours.
+
+If several plans are waiting, you can apply your own together. Plans from an agent have to be applied one by one, so that you look at each of them.
 
 A plan is always applied completely or not at all. If a document was changed after the plan was made, chiro doesn't apply the plan and you need a new one.
 
@@ -33,4 +35,10 @@ A plan is always applied completely or not at all. If a document was changed aft
 
 You can undo a plan after you applied it. chiro then creates a new plan that reverses the changes, and you apply that one as well. In a few cases a step can't be reversed. For example, chiro removes the old text of a document from its undo log when the document is encrypted.
 
-Documents that you move to the trash are kept for 30 days by default. After that, chiro deletes them for good and you can only get them back from a [backup](./backups.md#backups).
+## Trash
+
+Documents that you move to the trash are kept for 30 days by default. After that, chiro deletes them for good and you can only get them back from a [backup](./backups.md#backups). You can change the number of days in the [folder settings](./vault.md#folder-settings).
+
+Documents on hold are not deleted, even when you empty the trash. Agents can't see anything in the trash.
+
+When you restore a folder that you deleted, or one of its documents, the folder comes back with its settings.
