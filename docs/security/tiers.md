@@ -36,6 +36,7 @@ These are also under **Policies**:
 | Setting | What it does |
 | --- | --- |
 | May ask for single values | A client can ask you to show it one replaced value, for example an IBAN. |
+| Offline access | Your devices may keep documents of this tier for [offline access](../backups.md#choosing-the-tiers). |
 | Default tier | The tier of documents in folders that have no tier of their own. |
 | Days in the trash | After this time, chiro deletes a document for good. A folder can have its own setting. |
 | Documents that wait for your approval | Whether a client's search finds them by their text, and which details it sees before you approve. Even without the text, a match can tell a client a little about the content. |

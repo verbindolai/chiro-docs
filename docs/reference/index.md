@@ -38,7 +38,7 @@ COMPOSE_PROFILES=pii,ollama
 
 Compose allows the `pii` service up to 3.5 GB of memory and `ollama` up to 2 GB, in addition to the memory for chiro. Both download their models the first time they start, which can take a few minutes. Don't make these services available outside your server.
 
-`ntfy` needs a few more settings, which are explained in the [guide for notifications](https://github.com/verbindolai/chiro/blob/main/docs/operations.md#approvals-and-pushes).
+You set up notifications under **Pushes** on the **Server** page and can send a test there. `ntfy` needs a few more settings, which are explained in the [guide for notifications](https://github.com/verbindolai/chiro/blob/main/docs/operations.md#approvals-and-pushes).
 
 ## Background work
 

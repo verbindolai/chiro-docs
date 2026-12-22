@@ -4,7 +4,7 @@ By default, all documents in the vault are normal files that anyone with access 
 
 This protects the documents if somebody gets a copy of the disk, the vault folder or a backup.
 
-Encryption is not part of release 1.5.0. If your version supports it, there is an **Encryption** section on the **Policies** page of the web app.
+Encryption is not part of release 1.5.0. If your version supports it, there is an **Encryption** page in the web app.
 
 ## Before you turn it on
 
@@ -17,10 +17,10 @@ Encryption is not part of release 1.5.0. If your version supports it, there is a
 ## Turn on encryption
 
 1. Sign in with a passkey and open **Policies**. Every tier there has an **Encrypt** box, and only the last tier has it ticked. If you want to encrypt other tiers too, tick them and save.
-2. Choose **Turn on encryption…** below the tiers. chiro checks whether your passkey can unlock documents. Not every passkey can. If yours can't, you can still use the recovery key.
+2. Open **Encryption** and choose **Turn on encryption…**. chiro checks whether your passkey can unlock documents. Not every passkey can. If yours can't, you can still use the recovery key.
 3. Save the recovery key. It is shown only once, as 24 words and as a file. Both are the same key. Keep it outside the server, for example on paper or in a password manager.
 4. Enter the words that chiro asks for and confirm with your passkey.
-5. Open the **Encryption** page and choose **Encrypt them…**. This creates a plan for the documents that are already in these tiers, which you review and apply.
+5. Choose **Encrypt them…**. This creates a plan for the documents that are already in these tiers, which you review and apply.
 
 From then on, a document is encrypted when you file it into one of these tiers. Until then it is a normal file, because uploads and scans arrive unencrypted.
 

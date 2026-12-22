@@ -42,6 +42,7 @@ Folders can have a note too. It contains settings that apply to everything insid
 - **No OCR** leaves scans as they are. You can't search their text then. This is useful for long scans that you don't need to search.
 - **Search titles and tags only** leaves the text of the documents out of the search. You still find them by title, sender, type, folder and tags. This is useful for books.
 - **Quick injection check only** makes the check for [prompt injection](./security/injection.md) faster, but it finds less. Use it only for documents you trust, such as books you bought.
+- **Leave out of backups** keeps the folder out of new [backups](./backups.md#backups). Backups you already have still contain it.
 
 ## What chiro stores where
 

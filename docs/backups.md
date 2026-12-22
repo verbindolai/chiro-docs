@@ -53,7 +53,9 @@ When chiro can't reach your server, it offers to open the offline documents inst
 
 #### Choosing the tiers
 
-Under **Policies**, every tier has a box **Allow offline**. It is on for all tiers except Sealed, and you can change it for each of them. When you turn it off, your devices delete the documents of this tier at their next sync. When you turn it on again, open **Offline access** on each device, choose **Change selection** and save it, so that the device adds the documents.
+Under **Policies**, every tier has a box **Offline access**. It is on for all tiers except Sealed, and you can change it for each of them. When you turn it off, your devices delete the documents of this tier at their next sync. When you turn it on again, open **Offline access** on each device, choose **Change selection** and save it, so that the device adds the documents.
+
+The box is only about devices with offline access. A folder mirror ignores it and copies every tier up to its own limit.
 
 #### Encrypted documents
 
@@ -94,7 +96,7 @@ You can use several targets at once: another disk, a REST server, S3-compatible 
 
 ### What a backup contains
 
-A backup contains the whole vault, including the System area and the trash. The `.chiro` folder is left out because chiro can rebuild its index. You can exclude other folders with `backup: exclude` in the folder's note, or list patterns in `00-09 System/01 Chiro/backup.ignore`.
+A backup contains the whole vault, including the System area and the trash. The `.chiro` folder is left out because chiro can rebuild its index. To exclude another folder, turn on **Leave out of backups** in its [settings](./vault.md#folder-settings), or list patterns in `00-09 System/01 Chiro/backup.ignore`.
 
 Encrypted documents stay encrypted in the backup. After a restore you still need your recovery key or a passkey that can unlock them.
 
