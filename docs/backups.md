@@ -18,7 +18,7 @@ To create one, open **Mirrors**, choose **Add a folder mirror** and select the a
 
 **The files in a folder mirror are the originals and they are not encrypted.** A document in the Redacted tier still contains your bank details, and a document in the Ask tier can be opened without your approval. Anyone who can read the folder can read the documents, and so can an agent on that device.
 
-Documents in the last tier, which is called Sealed by default, are never copied to a mirror. This is also the tier that chiro [encrypts](./security/encryption.md) when you turn encryption on, so encrypted documents don't end up in a mirror either.
+Documents in the last tier, which is called Sealed by default, are never copied to a folder mirror. This is also the tier that chiro [encrypts](./security/encryption.md) when you turn encryption on, so encrypted documents don't end up in a folder mirror either. For device mirrors you decide this yourself, as described below.
 
 #### Write-back
 
@@ -44,9 +44,19 @@ Offline access is a preview. To use it, set `CHIRO_OFFLINE_PREVIEW=on` in chiro'
 
 A device mirror lets you read documents on a phone or computer without a connection to your server, for example when you travel. The documents are stored in the browser or in the installed chiro app, and they are read-only.
 
-To create one, open **Offline access** in chiro on the device itself and choose **Set up this device**. You select the areas and the highest tier, just like for a folder mirror, and Sealed documents stay on the server here as well. If you turn off **Store the files too**, the device only gets the titles and details of the documents. Keep chiro open until the page says **Ready offline**.
+To create one, open **Offline access** in chiro on the device itself and choose **Set up this device**. You select the areas and the highest tier, just like for a folder mirror. If you turn off **Store the files too**, the device only gets the titles and details of the documents. Keep chiro open until the page says **Ready offline**.
 
 When chiro can't reach your server, it offers to open the offline documents instead. You unlock them with your passkey. The device only syncs while chiro is open and unlocked on it, so a device you haven't used for a while shows older versions until the next sync.
+
+#### Choosing the tiers
+
+Under **Policies**, every tier has a box **Allow offline**. It is on for all tiers except Sealed, and you can change it for each of them. When you turn it off, your devices delete the documents of this tier at their next sync. When you turn it on again, open **Offline access** on each device, choose **Change selection** and save it, so that the device adds the documents.
+
+#### Encrypted documents
+
+If a tier is allowed offline, its [encrypted](./security/encryption.md) documents are stored on the device too. They have a lock in the list, and chiro asks for your passkey again every time you open one. So if you hand someone your unlocked phone, they can see the titles, but they can't open these documents.
+
+This needs a passkey that can unlock your encrypted documents. You can check this under **Encryption**.
 
 #### Passkeys that work offline
 
@@ -98,7 +108,7 @@ If you need to restore a backup for real, [restore it into an empty folder](http
 | | Mirror | Backup |
 | --- | --- | --- |
 | Purpose | Use documents on another device | Get documents back after a loss or a mistake |
-| Contents | The areas and tiers you select, never Sealed | The whole vault, including Sealed |
+| Contents | The areas and tiers you select | The whole vault, including Sealed |
 | Older versions | No, only the current version | Yes, one per snapshot |
 | When you delete a document | It disappears from the mirror too | It stays in older snapshots for as long as they are kept |
 | How you open it | As normal files, or in the chiro web app for a device mirror | After restoring it with restic |
