@@ -1,0 +1,90 @@
+# Mirrors and backups
+
+Mirrors and backups both create copies of your documents, but they are meant for different things. A mirror lets you use your documents on another device. A backup lets you get them back after you lost them or changed them by mistake.
+
+## Mirrors
+
+A mirror is a subset of your vault that is kept up to date on another device. There are two types: folder mirrors and device mirrors.
+
+Please keep in mind that every mirror copies documents to a place that chiro doesn't control. The [permissions you set up for AI agents](./security/index.md) apply to requests that go through chiro. They don't apply to an agent that can open the mirrored files itself.
+
+### Folder mirrors
+
+For a folder mirror, chiro creates a second folder on the server that has the same structure as your vault but only contains the documents you selected. You choose the areas and the highest [tier](./security/tiers.md) that may be included. You can then sync this folder to wherever you want with a program such as Syncthing or rclone. chiro doesn't do this step for you.
+
+This is useful if you want to open your documents in other programs, for example in Obsidian on your laptop, and still have them stay in sync with chiro.
+
+To create one, open **Mirrors**, choose **Add a mirror** and select the areas and the tier limit. The page then shows you the folder to sync. The [mirror setup guide](https://github.com/verbindolai/chiro/blob/main/docs/operations.md#mirrors) contains the settings for Syncthing and rclone.
+
+**The files in a folder mirror are the originals and they are not encrypted.** A document in the Redacted tier still contains your bank details, and a document in the Ask tier can be opened without your approval. Anyone who can read the folder can read the documents, and so can an agent on that device.
+
+Documents in the last tier, which is called Sealed by default, are never copied to a mirror. This is also the tier that chiro [encrypts](./security/encryption.md) when you turn encryption on, so encrypted documents don't end up in a mirror either.
+
+#### Write-back
+
+By default a folder mirror only works in one direction. If you change or delete a file on your laptop, chiro restores the version from the vault. Changed files are not lost. chiro puts them aside in the mirror's `Changed` folder if they are Markdown, and in its `Inbox` folder otherwise.
+
+If you turn on write-back for a mirror, chiro turns your changes into [plans](./filing.md#plans). They only take effect on the vault after you apply them. This works for:
+
+- changes to Markdown documents and to the metadata and notes in a notes file
+- documents that you move or rename
+- documents that you delete, which chiro proposes to move to the trash
+
+Changes inside a PDF or an image don't come back as a plan.
+
+#### Adding documents from a mirror
+
+Every folder mirror has an `Inbox` folder. If you put a file there, it shows up in chiro's inbox shortly after it was synced. This also works without write-back.
+
+### Device mirrors
+
+::: info Not available yet
+Device mirrors belong to offline access, which is still in development and not part of chiro's main branch. Details may change.
+:::
+
+A device mirror is created when you set up offline access in the chiro web app on a phone or computer. It lets you read the documents you selected without a connection to your server. You choose the areas and the highest tier, just like for a folder mirror, and Sealed documents stay on the server here as well. A device mirror is read-only.
+
+The documents are stored encrypted in the browser and you unlock them with your passkey. This protects them when somebody gets hold of the stored files. It doesn't protect them from an agent that controls the unlocked browser, because the agent sees the same documents as you do. An agent with control over the operating system could in theory also read decrypted documents from memory.
+
+### Removing a mirror
+
+When you no longer need a mirror, retire it under **Mirrors**. chiro then stops updating it. Copies that are already on another device stay there, so delete them on the device as well.
+
+## Backups
+
+chiro backs up your vault with [restic](https://restic.net). It creates a snapshot every night, and from each snapshot you can restore the complete vault or a single document as it was at that time. By default chiro keeps the snapshots of the last 7 days, 5 weeks, 12 months and 5 years.
+
+You can use several targets at once: another disk, a REST server, S3-compatible storage, or a cloud service such as pCloud or Google Drive through rclone.
+
+### Set up a backup
+
+1. Open **Backups** and set a password under **For every target**. Do this before you add the first target. Without a password, anyone who can read the backup can read your documents.
+2. Save the password somewhere outside the server. You can't restore a backup without it, and chiro won't show it to you again.
+3. Add a target. Use at least one that is not on the same disk as the vault. A disk has to be [mounted into the container](https://github.com/verbindolai/chiro/blob/main/docs/install.md#6-backups) first.
+4. Wait for the first snapshot and check that the page doesn't show an error.
+
+### What a backup contains
+
+A backup contains the whole vault, including the System area and the trash. The `.chiro` folder is left out because chiro can rebuild its index. You can exclude other folders with `backup: exclude` in the folder's note.
+
+Encrypted documents stay encrypted in the backup. After a restore you still need your recovery key or a passkey that can unlock them.
+
+**The data folder is not part of the backup.** It contains your passkeys, chats, backup settings and saved passwords. On a new server you have to set these up again. Keep offline copies of the [keys you need for this](./security/encryption.md#the-three-keys).
+
+### Test a restore
+
+chiro tests your backups by itself. After the first snapshot and then every 30 days, it restores the latest snapshot into a temporary folder and compares every document with the hash in its notes file. You can also start this yourself with **Test a restore** in the menu of a target. The server needs enough free space for a second copy of the vault.
+
+If you need to restore a backup for real, [restore it into an empty folder](https://github.com/verbindolai/chiro/blob/main/docs/operations.md#restoring) and look through it before you replace your vault.
+
+## Mirrors compared to backups
+
+| | Mirror | Backup |
+| --- | --- | --- |
+| Purpose | Use documents on another device | Get documents back after a loss or a mistake |
+| Contents | The areas and tiers you select, never Sealed | The whole vault, including Sealed |
+| Older versions | No, only the current version | Yes, one per snapshot |
+| When you delete a document | It disappears from the mirror too | It stays in older snapshots for as long as they are kept |
+| How you open it | As normal files, or in the chiro web app for a device mirror | After restoring it with restic |
+
+A mirror doesn't replace a backup. If you delete a document or change it by mistake, the mirror takes over that change with the next sync.
