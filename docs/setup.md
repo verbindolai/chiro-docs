@@ -37,7 +37,7 @@ services:
 
 Then run `docker compose up -d` and choose `/import` in the setup.
 
-You can also import from the command line of a laptop. The [server guide](https://github.com/verbindolai/chiro/blob/main/docs/operations.md#importing-a-folder-from-a-laptop) explains how. You allow the laptop with a code, and it can then import for 12 hours.
+You can also import from the command line of another computer. The [server guide](https://github.com/verbindolai/chiro/blob/main/docs/operations.md#importing-from-another-computer) explains how. You allow the computer with a code, and it can then import for 12 hours.
 
 If an upload stops halfway, choose the same folder again and chiro continues where it stopped.
 
