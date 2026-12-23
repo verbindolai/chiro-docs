@@ -14,7 +14,7 @@ You manage your passkeys under **Passkeys**. To add one, you confirm it with a p
 
 Many passkeys are synced between your devices, for example with iCloud Keychain or Google Password Manager. On such a device you can sign in right away. For any other device, create a link under **Passkeys** and open it there.
 
-You stay signed in for up to 14 days, or for 3 days if you don't use chiro. The page also lists the browsers that are signed in, and you can sign out each of them. If you remove a passkey, the browsers that used it are signed out too.
+You stay signed in for up to 7 days, or for 1 day if you don't use chiro. The page also lists the browsers that are signed in, and you can sign out each of them. If you remove a passkey, the browsers that used it are signed out too.
 
 If you lost all your passkeys, create a link for a new one on the server:
 
