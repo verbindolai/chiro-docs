@@ -69,7 +69,7 @@ The passkey has to support a feature called PRF, and not every provider does. Yo
 
 #### Sharing files from other apps
 
-You can also share files from other apps to chiro on a device with offline access. They wait there encrypted until you unlock your documents and add them to the inbox. Sharing works without a connection, but adding needs one.
+You can also share files from other apps to chiro on a device with offline access. With a connection, you add them to the inbox right away, without unlocking your documents. If you leave the page first or have no connection, the files wait encrypted on the device until you unlock your documents and add them.
 
 #### How the documents are protected
 
