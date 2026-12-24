@@ -19,6 +19,8 @@ The flag for JavaScript can't be removed, because chiro can't tell whether a scr
 
 Sometimes chiro only suggests to flag a document. You then find a plan under **Plans**. If you apply it, agents need your approval to read the document. If it is a false alarm, choose **Not an attack** there.
 
+The **Doctor** page also lists PDFs with hidden content that isn't flagged yet. Much of it is harmless, such as a printer's mark at the edge of the page. Choose **Ignore…** to see what is hidden and to stop chiro from asking until the file changes. The hidden text still stays out of what a model reads. **Mark it…** flags the PDF instead.
+
 ## What remains
 
 No check finds everything, and a model may follow an instruction even though it was told not to. This is why chiro doesn't rely on the checks alone. If an agent asks for your bank statements because a document told it to, chiro checks the request against your [permissions](./index.md) like any other.
