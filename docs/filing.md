@@ -6,6 +6,7 @@ New documents arrive in the inbox. There you check what chiro found out about th
 
 Open **Inbox** and choose **Add files** or **Photo**. There are a few other ways as well:
 
+- **Other files:** **Add files** also takes files that chiro can't read, for example a spreadsheet or an archive. chiro only knows their name, so it can't warn you about sensitive content. Choose the folder for them yourself.
 - **From a phone:** Install chiro on your home screen. On Android, you can then share a PDF or image from another app with chiro. This isn't possible on an iPhone, so use the file picker or the camera in the inbox there.
 - **From a scanner:** Let the scanner save its files to the inbox folder on the server.
 - **From a mirror:** Put the file into the mirror's [`Inbox` folder](./backups.md#adding-documents-from-a-mirror).

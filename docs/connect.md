@@ -38,4 +38,4 @@ To let a cloud client read documents in the Redacted or Ask tier, first [set up 
 
 There you can also allow it to propose changes and to add documents to the inbox. Its changes wait under **Plans** until you apply them, and its documents wait in the inbox until you file them. Both are explained under [MCP tools](./reference/mcp.md).
 
-If you no longer use a client, revoke it. This can't be undone, so you would have to add it again as a new client. chiro then refuses its token, but text that the client has already received is not deleted.
+If you no longer use a client, revoke it. This can't be undone, so you would have to add it again as a new client. chiro then refuses its token, but text that the client has already received is not deleted. Revoked clients are in a separate list below the others, where you can delete them for good.
