@@ -16,7 +16,7 @@ Encryption is not part of release 1.5.0. If your version supports it, there is a
 
 ## Turn on encryption
 
-1. Sign in with a passkey and open **Policies**. Every tier there has an **Encrypt** box, and only the last tier has it ticked. If you want to encrypt other tiers too, tick them and save.
+1. Sign in with a passkey and open **Policies**. Choose **Edit** on a tier to see its **Encrypt** box. Only the last tier has it ticked. If you want to encrypt other tiers too, tick them and save.
 2. Open **Encryption** and choose **Turn on encryption…**. chiro checks whether your passkey can unlock documents. Not every passkey can. If yours can't, you can still use the recovery key.
 3. Save the recovery key. It is shown only once, as 24 words and as a file. Both are the same key. Keep it outside the server, for example on paper or in a password manager.
 4. Enter the words that chiro asks for and confirm with your passkey.

@@ -53,7 +53,7 @@ When chiro can't reach your server, it offers to open the offline documents inst
 
 #### Choosing the tiers
 
-Under **Policies**, every tier has a box **Offline access**. It is on for all tiers except Sealed, and you can change it for each of them. When you turn it off, your devices delete the documents of this tier at their next sync. When you turn it on again, open **Offline access** on each device, choose **Change selection** and save it, so that the device adds the documents.
+Under **Policies**, every tier has a box **Offline access**, which you see when you choose **Edit** on the tier. It is on for all tiers except Sealed, and you can change it for each of them. When you turn it off, your devices delete the documents of this tier at their next sync. When you turn it on again, open **Offline access** on each device, choose **Change selection** and save it, so that the device adds the documents.
 
 The box is only about devices with offline access. A folder mirror ignores it and copies every tier up to its own limit.
 
