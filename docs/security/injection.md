@@ -15,11 +15,11 @@ Such text is often hidden, for example in white letters on a white background. Y
 
 Deny the request if you didn't expect it. Then open the document and compare the original with the tab **What a client sees**. Normal letters are sometimes flagged by mistake. If the document is fine, mark it as **not an attack** and the flag is removed. chiro doesn't flag it for the same reason again unless the file changes. You can undo this under **Plans**.
 
-The flag for JavaScript can't be removed, because chiro can't tell whether a script is safe.
+If a document was flagged for JavaScript, this flag can't be removed, because chiro can't tell whether a script is safe.
 
 Sometimes chiro only suggests to flag a document. You then find a plan under **Plans**. If you apply it, agents need your approval to read the document. If it is a false alarm, choose **Not an attack** there.
 
-The **Doctor** page also lists PDFs with hidden content that isn't flagged yet. Much of it is harmless, such as a printer's mark at the edge of the page. Choose **Ignore…** to see what is hidden and to stop chiro from asking until the file changes. The hidden text still stays out of what a model reads. **Mark it…** flags the PDF instead.
+The **Doctor** page also lists PDFs with hidden content that isn't flagged yet. Much of it is harmless, such as a printer's mark at the edge of the page. Choose **Ignore…** to see what is hidden and to stop chiro from asking until the file changes. The hidden text still stays out of what a model reads. For a PDF with JavaScript, you see the scripts and what would run them. chiro never runs them, but another PDF viewer might. **Mark it…** flags the PDF instead.
 
 ## What remains
 

@@ -14,7 +14,11 @@ When the client asks for the text of the payslip, chiro doesn't answer yet. You 
 
 ![An approval request showing the text a cloud client would receive](/images/approval-phone.png)
 
-The request shows which client is asking and the exact text it would get. If you choose **Allow once**, the client gets this text the next time it asks. Later requests need a new approval. You can also allow the client for an hour.
+The request shows which client is asking and the exact text it would get. If you choose **Allow once**, the client gets this text the next time it asks. Later requests need a new approval.
+
+If a client asks for several documents, they are in one card, each with a checkbox. Your answer counts for the selected documents, and the others keep waiting. Flagged documents and requests for single values always have their own card.
+
+You can also allow the client for an hour. It can then read every document up to its tier limit without asking. Flagged documents still need your approval, and a document you denied stays denied. **Approvals** shows how long the hour lasts, and **End now** ends it early.
 
 The approval doesn't change the document, so the payslip stays in the Ask tier.
 

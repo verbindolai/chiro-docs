@@ -26,7 +26,7 @@ You can now ask your question under **Chat**. If it is about a certain document 
 
 **Chat** always opens a new conversation. You find the earlier ones under **Conversations**. If your window is wide enough, **Open beside** keeps the chat in a column next to the other pages, so that you can go on using chiro while the model answers.
 
-A chat has the same restrictions as any other client. If it needs your approval for a document, you can answer directly in the conversation. Below each answer you see which documents the model received, which makes it easier to check the answer.
+A chat has the same restrictions as any other client. If it needs your approval for a document, you can answer directly in the conversation, also for several documents at once. Below each answer you see which documents the model received, which makes it easier to check the answer.
 
 A chat can also suggest changes to your archive. They wait as [plans](./filing.md#plans) until you apply them. You can turn this off under **Clients**.
 
