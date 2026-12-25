@@ -54,6 +54,12 @@ Folders can have a note too. It contains settings that apply to everything insid
 | `.chiro/` | The search index, previews and other data that chiro can rebuild. Plans that are still waiting are also here and are lost if you delete the folder |
 | Data folder, outside the vault | Passkeys, sessions, chats, backup settings, saved keys and passwords, and the folders of your mirrors |
 
+## Check the vault
+
+The **Doctor** page checks once a day whether your vault is in order, and you can start a check yourself with **Check now**. It looks for damaged or missing files, for documents that you have twice and for PDFs with [hidden content](./security/injection.md#if-a-document-was-flagged). The check itself doesn't change anything.
+
+What it finds is sorted by urgency. Look at **Fix this first** right away, because a document there may be damaged or unprotected. Under **For you to decide**, nothing is lost. The [doctor guide](https://github.com/verbindolai/chiro/blob/main/docs/operations.md#the-doctor) explains what you can do in each case.
+
 ## Editing files directly
 
 You can open and read the files with any program. For changes, use the chiro web app or a [mirror with write-back](./backups.md#write-back). If you edit a file directly in the vault, the change takes effect right away and you don't get a plan to review.

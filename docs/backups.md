@@ -29,7 +29,7 @@ If you turn on write-back for a mirror, chiro turns your changes into [plans](./
 - changes to Markdown documents and to the metadata and notes in a notes file
 - documents that you move or rename
 - documents that you delete, which chiro proposes to move to the trash
-- conflict copies, which a sync program creates when two devices changed the same file
+- conflict copies of notes files and Markdown documents, which a sync program creates when two devices changed the same file
 
 Changes inside a PDF or an image don't come back as a plan.
 
@@ -47,9 +47,9 @@ Offline access is a preview. To use it, set `CHIRO_OFFLINE_PREVIEW=on` in chiro'
 
 A device mirror lets you read documents on a phone or computer without a connection to your server, for example when you travel. The documents are stored in the browser or in the installed chiro app, and they are read-only.
 
-To create one, open **Offline access** in chiro on the device itself and choose **Set up this device**. You select the areas and the highest tier, just like for a folder mirror. If you turn off **Store the files too**, the device only gets the titles and details of the documents. Keep chiro open until the page says **Ready offline**.
+To create one, open **Offline access** in chiro on the device itself and choose **Set up this device**. You select the areas and the highest tier, just like for a folder mirror. If you choose **Only titles and details**, the files stay on the server and you need a connection to open them. Keep chiro open until the page says **Ready offline**.
 
-When chiro can't reach your server, it offers to open the offline documents instead. You unlock them with your passkey. The device only syncs while chiro is open and unlocked on it, so a device you haven't used for a while shows older versions until the next sync.
+When chiro can't reach your server, it opens the offline documents instead. You unlock them with your passkey. The device only syncs while chiro is open and unlocked on it, so a device you haven't used for a while shows older versions until the next sync.
 
 #### Choosing the tiers
 
@@ -89,7 +89,7 @@ You can use several targets at once: another disk, a REST server, S3-compatible 
 
 ### Set up a backup
 
-1. Open **Backups** and set a password under **For every target**. Do this before you add the first target. Without a password, anyone who can read the backup can read your documents. A password you set later only applies to targets you add after that.
+1. Open **Backups** and set a password under **For every target**. Do this before you add the first target. Without a password, anyone who can read the backup can read your documents. If you want to set or change it later, you have to [give each target the new password](https://github.com/verbindolai/chiro/blob/main/docs/install.md#restoring-and-a-password-added-later) as well, otherwise its backups fail.
 2. Save the password somewhere outside the server. You can't restore a backup without it, and chiro won't show it to you again.
 3. Add a target. Use at least one that is not on the same disk as the vault. A disk has to be [mounted into the container](https://github.com/verbindolai/chiro/blob/main/docs/install.md#6-backups) first.
 4. Wait for the first snapshot and check that the page doesn't show an error.

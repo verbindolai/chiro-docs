@@ -35,4 +35,4 @@ An agent never makes these changes itself. It hands in a plan that lists every c
 
 [Install chiro](./install.md) and choose the starter folders if you just want to try it out. If you already use another document manager, [the comparison](./compare.md) may help you decide.
 
-This guide describes the [main branch](https://github.com/verbindolai/chiro) of chiro. Some features may not be part of the [latest release](https://github.com/verbindolai/chiro/releases/latest) yet.
+This guide describes the [latest release](https://github.com/verbindolai/chiro/releases/latest) of chiro. If a page or button is missing in your chiro, [update it](./install.md#update-chiro) first.
