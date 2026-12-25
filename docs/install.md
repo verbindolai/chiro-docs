@@ -70,3 +70,16 @@ If there are several links, use the newest one. Open it at the address you chose
 **Whoever opens this link first becomes the owner of this chiro**, so do it right away and don't share the log.
 
 Continue with the [first setup](./setup.md).
+
+## Update chiro
+
+Read the [release notes](https://github.com/verbindolai/chiro/releases) first and check that your last [backup](./backups.md) worked. Then run in the folder with `compose.yaml`:
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+If the release notes say that `compose.yaml` changed, download it again before that. Your own settings are in `.env` and `compose.override.yaml` and stay as they are.
+
+By default you always get the latest release. To stay on a certain version, set `CHIRO_TAG` in `.env`, for example to `1.12`.

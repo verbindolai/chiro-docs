@@ -15,6 +15,8 @@ You find all other settings in the web app. You can also enter keys and password
 | `CHIRO_MEMORY` | How much memory chiro may use. The default is `2g` |
 | `CHIRO_OCR` | Set it to `off` to turn off OCR in the background |
 | `CHIRO_OCR_JOBS` | How many pages OCR reads at the same time. The default is 1 |
+| `CHIRO_TAG` | The version of chiro to run. The default is `release`, which is always the latest one |
+| `TZ` | Your time zone, for example `Europe/Berlin`. The default is `UTC`. Backups run at the times of this zone |
 | `CHIRO_SECRETS_KEY` | The [master key](../install.md#create-the-master-key) |
 | `COMPOSE_PROFILES` | The optional services to start, separated by commas |
 
@@ -39,7 +41,7 @@ Compose allows each of them up to 2 GB of memory, in addition to the memory for 
 
 ## Notifications
 
-chiro can notify you on your phone or computer, for example about approval requests or a failed backup. Open chiro on each device that should get notifications and choose **Turn on in this browser** under **Pushes** on the **Server** page. chiro asks for your passkey. You can send a test there and remove devices again. On an iPhone or iPad, add chiro to the home screen first and turn notifications on in that app.
+chiro can notify you on your phone or computer, for example about approval requests or a failed backup. Open chiro on each device that should get notifications and choose **Turn on** on the **Overview**, or **Turn on in this browser** under **Pushes** on the **Server** page. chiro asks for your passkey. On the **Server** page you can also send a test and remove devices again. On an iPhone or iPad, add chiro to the home screen first and turn notifications on in that app.
 
 The notifications go through the push service of the browser's maker, for example Google for Chrome, so the server needs internet access. The text is encrypted for your browser and never names a document. The service only sees when a notification goes to which device.
 

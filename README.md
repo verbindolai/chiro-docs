@@ -25,10 +25,10 @@ Open the preview address with `/chiro-docs/` at the end. Use the same base when 
 
 ## Publish on GitHub Pages
 
-Create a separate GitHub repository for this project. In **Settings → Pages → Build and deployment**, select **GitHub Actions**. Push to `main` or run the Documentation workflow on `main`.
+A push to `main` publishes the site at https://verbindolai.github.io/chiro-docs/ through the [workflow](.github/workflows/pages.yml). Pull requests build under a test subpath without deploying.
 
-The [workflow](.github/workflows/pages.yml) reads the site's base path from Pages. Pull requests build under a test subpath without deploying. See [GitHub's Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) for repository permissions.
+The web app links to sections of this site from `web/src/docs.ts` in the chiro repository. If you rename a heading, change the link there too.
 
 ## Scope and attribution
 
-The guide follows the public chiro main branch. Check release-sensitive instructions against the intended image before publishing. The text was last checked against [chiro at d5eb15d](https://github.com/verbindolai/chiro/tree/d5eb15d). The screenshots, wordmarks and favicon come from that project's `docs/images` and `web/public`. This project uses the same [AGPL-3.0-only license](LICENSE).
+The guide describes the latest release of chiro. The text was last checked against [chiro 1.12.0](https://github.com/verbindolai/chiro/releases/tag/v1.12.0). The screenshots, wordmarks and favicon come from that project's `docs/images` and `web/public`. This project uses the same [AGPL-3.0-only license](LICENSE).
