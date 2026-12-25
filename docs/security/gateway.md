@@ -10,7 +10,7 @@ The payslip is in the Ask tier, so it is listed, but only with its id, type, dat
 
 ## You approve the request
 
-When the client asks for the text of the payslip, chiro doesn't answer yet. You get a request under **Approvals**, and a notification on your phone if you have [set that up](../reference/index.md#optional-services). If the request comes from a chat in the web app, you can answer it right in the conversation.
+When the client asks for the text of the payslip, chiro doesn't answer yet. You get a request under **Approvals**, and a notification on your phone if you have [set that up](../reference/index.md#notifications). If the request comes from a chat in the web app, you can answer it right in the conversation.
 
 ![An approval request showing the text a cloud client would receive](/images/approval-phone.png)
 
