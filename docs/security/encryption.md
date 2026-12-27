@@ -34,7 +34,7 @@ To let another passkey unlock, choose **Let this passkey unlock…** there. chir
 
 ## Read an encrypted document
 
-Open the document and choose **Unlock to view**. It is only decrypted in your browser. If you leave **Keep unlocked in this tab** ticked, chiro doesn't ask again until 5 minutes after you last used it, and every page shows **Unlocked in this tab** with a **Lock** button.
+Open the document and choose **Unlock to view**. It is only decrypted in your browser. By default chiro asks for your passkey each time. If you tick **Keep unlocked in this tab**, it doesn't ask again until 5 minutes after you last used it, and every page shows **Unlocked in this tab** with a **Lock** button.
 
 If you move a document to a tier without encryption, chiro decrypts it as part of the plan. This needs your passkey or the recovery key too.
 

@@ -49,7 +49,13 @@ A device mirror lets you read documents on a phone or computer without a connect
 
 To create one, open **Offline access** in chiro on the device itself and choose **Set up this device**. You select the areas and the highest tier, just like for a folder mirror. If you turn off **Store the files too**, the device only gets the titles and details of the documents. Keep chiro open until the page says **Ready offline**.
 
+chiro only stores documents if the browser promises not to delete them by itself. Chrome promises this to installed apps. If chiro refuses the setup, install it as an app, open it from its icon and try again.
+
 When chiro can't reach your server, it offers to open the offline documents instead. You unlock them with your passkey. The device only syncs while chiro is open and unlocked on it, so a device you haven't used for a while shows older versions until the next sync.
+
+#### When the documents are gone
+
+The documents can still be lost, for example when you clear the browser's data for chiro or uninstall the browser. Your vault doesn't change. If chiro notices the loss, it tells you and offers to set the device up again, and **Mirrors** shows the device with **Documents deleted**. If all of chiro's data in the browser was cleared, chiro can't notice this. **Offline access** then lists the devices that you already set up. Set yours up again and retire the old entry under **Mirrors**.
 
 #### Choosing the tiers
 
