@@ -16,7 +16,7 @@ chiro is made for one person. If several people need their own accounts, use Pap
 
 In chiro, a document and its [notes file](./vault.md#notes-files) are next to each other in a normal folder. AI agents get the text of a document through chiro and don't need access to the folder. You decide [what each agent can see](./security/index.md), and it can only suggest changes that you then approve.
 
-chiro doesn't fetch documents from your mailbox, and the web app needs a connection to your server. To read documents without a connection, you can use a [folder mirror](./backups.md#folder-mirrors) and open the files in another program.
+chiro doesn't fetch documents from your mailbox, and the web app needs a connection to your server for almost everything. To read documents without a connection, you can use a [folder mirror](./backups.md#folder-mirrors) and open the files in another program, or try the preview of [offline access](./backups.md#device-mirrors).
 
 ## Paperless-ngx
 
