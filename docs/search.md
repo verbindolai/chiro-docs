@@ -42,7 +42,7 @@ If you use a model from an AI provider, some data leaves your server.
 
 **In the chat**, the provider receives your question, the previous messages of the conversation and everything the model requested from chiro. chiro redacts the documents, but not what you type. If you write your IBAN into a question, the provider receives it.
 
-**For filing suggestions**, if you turned on the AI model for them, the provider receives your folder names, some file names from each folder as examples, and the file name and a short excerpt of the new document. Personal details are redacted first. From a Sealed area or category it only receives the name of that area or category, not the folders and files in it. A new document that chiro itself would file in a Sealed folder is not sent. You find this setting under **Clients** as well.
+**For filing suggestions**, if you turned on the AI model for them, the provider receives your folder names, some file names from each folder as examples, and the file name and a short excerpt of the new document. Personal details are redacted first. From a Sealed area or category it only receives the name of that area or category, not the folders and files in it. A new document that chiro itself would file in a Sealed folder is not sent, and neither is one that a [filing rule](./filing.md#filing-rules) puts there. You find this setting under **Clients** as well.
 
 ## What is stored on your server
 

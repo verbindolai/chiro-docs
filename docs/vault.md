@@ -48,7 +48,7 @@ Folders can have a note too. It contains settings that apply to everything insid
 
 | Location | Contents |
 | --- | --- |
-| `00-09 System/01 Chiro/` | Your policies, the list of clients, the journal, the undo log and the audit log |
+| `00-09 System/01 Chiro/` | Your policies and filing rules, the list of clients, a record of how good the inbox suggestions were (without titles or text), the journal, the undo log and the audit log |
 | `00-09 System/02 Inbox/` | New documents that you haven't filed yet |
 | `.trash/` | Documents you moved to the trash, until chiro deletes them for good |
 | `.chiro/` | The search index, previews and other data that chiro can rebuild. Plans that are still waiting are also here and are lost if you delete the folder |

@@ -34,7 +34,7 @@ chiro uses numbered folders instead. You can still search by sender, but each do
 
 Papermerge is a good choice if you often have to correct your scans. You can [rotate, reorder and merge pages](https://docs.papermerge.io/latest/user/getting-started/) in the app. Each edit creates a new version, so you can go back to an older one.
 
-chiro can't edit the pages of a document. You have to correct a scan before you add it.
+In chiro you can move, turn and cut out pages while you [photograph a letter](./filing.md#photograph-a-letter). It can't edit the pages of a document that is already in the archive.
 
 ## DEVONthink
 
