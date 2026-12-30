@@ -15,6 +15,7 @@ You find all other settings in the web app. You can also enter keys and password
 | `CHIRO_MEMORY` | How much memory chiro may use. The default is `2g` |
 | `CHIRO_OCR` | Set it to `off` to turn off OCR in the background |
 | `CHIRO_OCR_JOBS` | How many pages OCR reads at the same time. The default is 1 |
+| `CHIRO_OCR_LANGUAGES` | The languages OCR reads. The default is `deu+eng`, German and English. Other languages [have to be added to the image](https://github.com/verbindolai/chiro/blob/main/docs/configuration.md#wiring) first |
 | `CHIRO_TAG` | The version of chiro to run. The default is `release`, which is always the latest one |
 | `TZ` | Your time zone, for example `Europe/Berlin`. The default is `UTC`. Backups run at the times of this zone |
 | `CHIRO_SECRETS_KEY` | The [master key](../install.md#create-the-master-key) |

@@ -42,6 +42,8 @@ curl -fsS http://localhost:8090/health
 
 After a short time the second command should print `{"status":"ok"}`. If it doesn't, look at the log with `docker compose logs chiro`.
 
+If chiro isn't allowed to write to the vault folder, it doesn't start the vault. The log and the web app then show the reason and a command that fixes it.
+
 Make sure that port 8090 can't be reached from the internet.
 
 ## Create the master key
@@ -82,4 +84,4 @@ docker compose up -d
 
 If the release notes say that `compose.yaml` changed, download it again before that. Your own settings are in `.env` and `compose.override.yaml` and stay as they are.
 
-By default you always get the latest release. To stay on a certain version, set `CHIRO_TAG` in `.env`, for example to `1.12`.
+By default you always get the latest release. To stay on a certain version, set `CHIRO_TAG` in `.env`, for example to `1.13`.

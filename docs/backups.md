@@ -14,7 +14,7 @@ For a folder mirror, chiro creates a second folder on the server that has the sa
 
 This is useful if you want to open your documents in other programs, for example in Obsidian on your laptop, and still have them stay in sync with chiro.
 
-To create one, open **Mirrors**, choose **Add a folder mirror** and select the areas and the tier limit. The page then shows you the folder to sync. The [mirror setup guide](https://github.com/verbindolai/chiro/blob/main/docs/operations.md#mirrors) contains the settings for Syncthing and rclone.
+To create one, open **Mirrors**, choose **Add a folder** and select the areas and the tier limit. The page then shows you the folder to sync. The [mirror setup guide](https://github.com/verbindolai/chiro/blob/main/docs/operations.md#mirrors) contains the settings for Syncthing and rclone.
 
 **The files in a folder mirror are the originals and they are not encrypted.** A document in the Redacted tier still contains your bank details, and a document in the Ask tier can be opened without your approval. Anyone who can read the folder can read the documents, and so can an agent on that device.
 
@@ -49,7 +49,17 @@ A device mirror lets you read documents on a phone or computer without a connect
 
 To create one, open **Offline access** in chiro on the device itself and choose **Set up this device**. You select the areas and the highest tier, just like for a folder mirror. If you choose **Only titles and details**, the files stay on the server and you need a connection to open them. Keep chiro open until the page says **Ready offline**.
 
-When chiro can't reach your server, it opens the offline documents instead. You unlock them with your passkey. The device only syncs while chiro is open and unlocked on it, so a device you haven't used for a while shows older versions until the next sync.
+chiro only stores documents if the browser promises not to delete them by itself. Chrome promises this to installed apps. If chiro refuses the setup, install it as an app, open it from its icon and try again.
+
+When chiro can't reach your server, it opens the offline documents instead. You unlock them with your passkey. If the connection is slow, you don't have to wait for this and can choose **Open offline documents** on the loading page.
+
+The device only syncs while chiro is open and unlocked on it, so a device you haven't used for a while shows older versions until the next sync.
+
+#### When the documents are gone
+
+The documents can still be lost, for example when you clear the browser's data for chiro or uninstall the browser. Your vault doesn't change. If chiro notices the loss, it tells you and offers to set the device up again, and **Mirrors** shows the device with **Documents deleted**. If all of chiro's data in the browser was cleared, chiro can't notice this. **Offline access** then lists the devices that you already set up. Set yours up again and retire the old entry under **Mirrors**.
+
+Sometimes the documents are still there, but the browser can't open its storage. chiro then shows the browser's error message. Close chiro completely and open it again, or restart the device, before you remove anything.
 
 #### Choosing the tiers
 

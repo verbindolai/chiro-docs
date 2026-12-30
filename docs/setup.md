@@ -22,6 +22,12 @@ If you lost all your passkeys, create a link for a new one on the server:
 docker compose exec chiro chiro passkeys enroll /vault --name Laptop
 ```
 
+## Name your vault
+
+On the **Server** page, under **Names**, you can give your vault a name and enter your own. Both are optional, and AI clients don't see them.
+
+The name of the vault appears in the navigation, in the browser tab and at the beginning of every notification. This helps if you run chiro twice, for example once for trying things out. With your own name, the **Overview** greets you.
+
 ## Import an existing folder
 
 If the documents are on your computer, open **Import** and drag the folder into the browser.

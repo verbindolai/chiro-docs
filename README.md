@@ -31,4 +31,4 @@ The web app links to sections of this site from `web/src/docs.ts` in the chiro r
 
 ## Scope and attribution
 
-The guide describes the latest release of chiro. The text was last checked against [chiro 1.12.0](https://github.com/verbindolai/chiro/releases/tag/v1.12.0). The screenshots, wordmarks and favicon come from that project's `docs/images` and `web/public`. This project uses the same [AGPL-3.0-only license](LICENSE).
+The guide describes the latest release of chiro. The text was last checked against [chiro 1.13.0](https://github.com/verbindolai/chiro/releases/tag/v1.13.0). The screenshots, wordmarks and favicon come from that project's `docs/images` and `web/public`. This project uses the same [AGPL-3.0-only license](LICENSE).

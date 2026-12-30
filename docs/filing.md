@@ -16,6 +16,8 @@ Open **Inbox** and choose **Add files** or **Photo**. There are a few other ways
 
 chiro reads scans with OCR in the background. It then suggests a title, a date, a sender and a folder. The suggestions are based on simple rules and on how you filed similar documents before. You can also have an AI model check them, but this is off by default because it [sends data to a provider](./search.md#what-is-sent-to-a-provider).
 
+OCR reads German and English. For another language, [add it to the image](./reference/index.md#common-settings).
+
 ![The sample inbox with a scanned document and suggested filing information](/images/inbox.png)
 
 Check the suggestion, correct it if necessary and file the document. Pay attention to the folder, because it usually also decides the [tier](./security/tiers.md) and with that which agents can read the document.
