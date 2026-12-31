@@ -12,15 +12,31 @@ Open **Inbox** and choose **Add files** or **Photo**. There are a few other ways
 - **From a mirror:** Put the file into the mirror's [`Inbox` folder](./backups.md#adding-documents-from-a-mirror).
 - **From an agent:** You can [allow a client](./reference/mcp.md#add-documents-to-the-inbox) to add documents.
 
+### Photograph a letter
+
+Choose **Photo** in the inbox and photograph the first page. You can then add more pages, move or turn them and remove the ones you don't want. With **Cut out** you drag the four corners onto the corners of the paper, and chiro removes everything around it. **Add to the inbox** makes one PDF of all pages.
+
+Pages that you haven't added yet are lost when you close or reload chiro. For many pages, a scanner app is faster. On Android you can share its PDF with chiro.
+
 ## File a document
 
-chiro reads scans with OCR in the background. It then suggests a title, a date, a sender and a folder. The suggestions are based on simple rules and on how you filed similar documents before. You can also have an AI model check them, but this is off by default because it [sends data to a provider](./search.md#what-is-sent-to-a-provider).
+chiro reads scans with OCR in the background. It then suggests a title, a date, a sender and a folder. The suggestions are based on your [filing rules](#filing-rules), on chiro's own simple rules and on how you filed similar documents before. You can also have an AI model check them, but this is off by default because it [sends data to a provider](./search.md#what-is-sent-to-a-provider).
 
 OCR reads German and English. For another language, [add it to the image](./reference/index.md#common-settings).
 
 ![The sample inbox with a scanned document and suggested filing information](/images/inbox.png)
 
 Check the suggestion, correct it if necessary and file the document. Pay attention to the folder, because it usually also decides the [tier](./security/tiers.md) and with that which agents can read the document.
+
+If the AI model chooses a Sealed area, chiro looks for the right folder in it on your server. If it doesn't find one that clearly fits, it suggests no folder and you choose it yourself.
+
+### Filing rules
+
+If chiro suggests the wrong folder for a certain kind of letter, you can make a rule for it. Choose the right folder in the inbox and then **Make a rule…**. You can also add rules under **Inbox** and **Filing rules**.
+
+A rule has one or more conditions, for example that a name appears in the letterhead. It fills in a folder, a correspondent, a type or tags. Before you save it, chiro shows you which of your filed documents the rule would fit. These documents are not moved.
+
+chiro checks your rules from top to bottom, and the first one that fills in a field decides it. Your rules come before chiro's own suggestions, the AI model and what a client suggests. You still check and file each document yourself.
 
 ## Plans
 
